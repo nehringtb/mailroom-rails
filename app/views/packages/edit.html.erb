@@ -1,0 +1,17 @@
+<% content_for :title, "Edit package" %>
+<h1>Edit package</h1>
+<%= render "shared/errors", record: @package %>
+<%= form_with model: @package, class: "card" do |f| %>
+  <label>Tracking # <%= f.text_field :tracking_number, required: true %></label>
+  <div class="row">
+    <label>First name <%= f.text_field :first_name %></label>
+    <label>Last name <%= f.text_field :last_name %></label>
+    <label>Box # <%= f.text_field :box_number %></label>
+  </div>
+  <div class="row">
+    <label>Stop <%= f.collection_select :stop_id, Stop.ordered, :id, :name %></label>
+    <label>Carrier <%= f.collection_select :courier_id, Courier.ordered, :id, :name %></label>
+    <label>Date received <%= f.date_field :received_on %></label>
+  </div>
+  <div class="actions"><%= f.submit "Save" %> <%= link_to "Cancel", @package %></div>
+<% end %>

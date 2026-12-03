@@ -1,0 +1,27 @@
+<% content_for :title, "Routes" %>
+<div class="heading"><h1>Routes</h1><%= link_to "New route", new_route_path, class: "button" %></div>
+<div class="grid">
+  <% @routes.each do |route| %>
+    <section class="card">
+      <h2><%= route.name %></h2>
+      <% if route.stops.any? %>
+        <ol><% route.stops.each do |s| %><li class="<%= "inactive" unless s.active? %>"><%= s.name %></li><% end %></ol>
+      <% else %>
+        <p class="muted">No stops.</p>
+      <% end %>
+      <div class="actions">
+        <%= link_to "Edit", edit_route_path(route) %>
+        <%= button_to "Delete", route_path(route), method: :delete, class: "link danger",
+              form: { data: { turbo_confirm: "Delete #{route.name}? Its stops will become unassigned." } } %>
+      </div>
+    </section>
+  <% end %>
+  <section class="card">
+    <h2>Not on a route</h2>
+    <% if @unrouted.any? %>
+      <ul><% @unrouted.each do |s| %><li><%= s.name %></li><% end %></ul>
+    <% else %>
+      <p class="muted">Every stop is on a route.</p>
+    <% end %>
+  </section>
+</div>

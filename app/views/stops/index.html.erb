@@ -1,0 +1,16 @@
+<% content_for :title, "Stops" %>
+<div class="heading"><h1>Stops</h1><%= link_to "New stop", new_stop_path, class: "button" %></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>Route</th><th>Order</th><th>Student stop</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% @stops.each do |s| %>
+        <tr class="<%= "inactive" unless s.active? %>">
+          <td><%= s.name %></td><td><%= s.route&.name || "—" %></td><td><%= s.route_order if s.route %></td>
+          <td><%= "Yes" if s.student? %></td><td><%= s.active? ? "In use" : "Hidden" %></td>
+          <td><%= link_to "Edit", edit_stop_path(s) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

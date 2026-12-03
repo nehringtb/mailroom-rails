@@ -1,0 +1,29 @@
+<% content_for :title, "People" %>
+<div class="heading">
+  <h1>People</h1>
+  <% if current_user.admin? %><%= link_to "Import people", new_people_import_path, class: "button" %><% end %>
+</div>
+<% if flash[:import_errors].present? %>
+  <div class="flash alert"><ul><% flash[:import_errors].each do |e| %><li><%= e %></li><% end %></ul></div>
+<% end %>
+<%= form_with url: people_path, method: :get, class: "filters" do |f| %>
+  <div class="row">
+    <label>Search <%= f.search_field :q, value: @query, placeholder: "Name, email, box, ID #", autofocus: true %></label>
+    <%= f.submit "Search", name: nil %>
+  </div>
+<% end %>
+<p class="muted"><%= pluralize(@total, "person") %><%= " (showing the first #{@people.size})" if @total > @people.size %></p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Last</th><th>First</th><th>Email</th><th>ID #</th><th>Box #</th><th>Stop</th><th>Forwarding address</th><th></th></tr></thead>
+    <tbody>
+      <% @people.each do |p| %>
+        <tr>
+          <td><%= p.last_name %></td><td><%= p.first_name %></td><td><%= p.email %></td><td><%= p.id_number %></td>
+          <td><%= p.box_number %></td><td><%= p.stop&.name %></td><td><%= p.forward_address %></td>
+          <td><%= link_to "Edit", edit_person_path(p) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

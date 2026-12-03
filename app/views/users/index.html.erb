@@ -1,0 +1,16 @@
+<% content_for :title, "Accounts" %>
+<div class="heading"><h1>Accounts</h1><%= link_to "New account", new_user_path, class: "button" %></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% @users.each do |u| %>
+        <tr class="<%= "inactive" unless u.active? %>">
+          <td><%= u.username %></td><td><%= u.full_name %></td>
+          <td><%= u.admin? ? "Admin" : "Staff" %></td><td><%= u.active? ? "Active" : "Inactive" %></td>
+          <td><%= link_to "Edit", edit_user_path(u) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

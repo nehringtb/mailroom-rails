@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) ? "#{content_for(:title)} · Mailroom" : "Mailroom" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <% if signed_in? %>
+      <header class="topbar no-print">
+        <%= link_to "Mailroom", root_path, class: "brand" %>
+        <nav>
+          <%= link_to "Mail desk", packages_path %>
+          <%= link_to "Scan package", new_package_path %>
+          <%= link_to "Print route", new_route_sheet_path %>
+          <%= link_to "People", people_path %>
+          <% if current_user.admin? %>
+            <details class="menu">
+              <summary>Admin</summary>
+              <div>
+                <%= link_to "Accounts", users_path %>
+                <%= link_to "Routes", routes_path %>
+                <%= link_to "Stops", stops_path %>
+                <%= link_to "Carriers", couriers_path %>
+                <%= link_to "Import people", new_people_import_path %>
+              </div>
+            </details>
+          <% end %>
+        </nav>
+        <div class="who">
+          Logged in as <strong><%= current_user.username %></strong>
+          <%= button_to "Log out", session_path, method: :delete, class: "link" %>
+        </div>
+      </header>
+    <% end %>
+    <main>
+      <% if notice %><p class="flash notice"><%= notice %></p><% end %>
+      <% if alert %><p class="flash alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

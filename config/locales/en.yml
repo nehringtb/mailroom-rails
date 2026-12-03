@@ -1,0 +1,8 @@
+en:
+  date:
+    formats:
+      short_date: "%m/%d/%y"
+      long: "%B %-d, %Y"
+  time:
+    formats:
+      time_only: "%-I:%M %p"

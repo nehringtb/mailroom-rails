@@ -1,0 +1,37 @@
+<% content_for :title, "Route sheets" %>
+<div class="no-print heading">
+  <h1>Route sheets</h1>
+  <div class="actions">
+    <button type="button" data-controller="print" data-action="print#print">Print</button>
+    <% if @package_ids.any? %>
+      <%= form_with url: route_sheet_path, method: :post do |f| %>
+        <% @package_ids.each do |id| %><%= hidden_field_tag "package_ids[]", id, id: nil %><% end %>
+        <%= f.submit "Mark these #{@package_ids.size} as at stop", class: "secondary",
+              data: { turbo_confirm: "Mark every package on these sheets as delivered to its stop?" } %>
+      <% end %>
+    <% end %>
+    <%= link_to "Back", new_route_sheet_path %>
+  </div>
+</div>
+
+<% if @package_ids.empty? %>
+  <p class="empty">No packages are waiting for the selected routes.</p>
+<% end %>
+
+<% @sections.each do |route_name, stops| %>
+  <% stops.each do |stop, packages| %>
+    <section class="sheet">
+      <h2>Package delivery for mail stop <%= stop.name %></h2>
+      <p>Route: <strong><%= route_name %></strong> · <%= l @date, format: :long %> · <%= pluralize(packages.size, "package") %></p>
+      <table>
+        <thead><tr><th>Last</th><th>First</th><th>Box #</th><th>Tracking #</th><th>Carrier</th><th class="sign">Sign here</th></tr></thead>
+        <tbody>
+          <% packages.each do |p| %>
+            <tr><td><%= p.last_name %></td><td><%= p.first_name %></td><td><%= p.box_number %></td>
+              <td>…<%= p.tracking_last4 %></td><td><%= p.courier.name %></td><td class="sign"></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+  <% end %>
+<% end %>

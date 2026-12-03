@@ -1,0 +1,53 @@
+<% content_for :title, "Scan package" %>
+<h1>Scan package</h1>
+<p class="muted">Scan the barcode into Tracking #, then type the name and press <em>Auto fill</em> to look up the box and stop.
+  Leave both names blank for a department package.</p>
+
+<%= render "shared/errors", record: @package %>
+
+<%= form_with model: @package, class: "card scan", data: { controller: "scan", scan_lookup_url_value: people_path(format: :json) } do |f| %>
+  <%= f.hidden_field :person_id, value: params.dig(:package, :person_id), data: { scan_target: "personId" } %>
+  <label>Tracking #
+    <%= f.text_field :tracking_number, autofocus: true, autocomplete: "off", required: true, minlength: 4,
+          data: { scan_target: "tracking", action: "keydown.enter->scan#trackingScanned" } %>
+  </label>
+  <div class="row">
+    <label>First name <%= f.text_field :first_name, autocomplete: "off", data: { scan_target: "firstName", action: "input->scan#namesChanged keydown.enter->scan#autofillOnEnter" } %></label>
+    <label>Last name <%= f.text_field :last_name, autocomplete: "off", data: { scan_target: "lastName", action: "input->scan#namesChanged keydown.enter->scan#autofillOnEnter" } %></label>
+    <button type="button" class="secondary" data-action="scan#autofill">Auto fill</button>
+  </div>
+  <div data-scan-target="choices" class="choices" aria-live="polite"></div>
+  <div class="row">
+    <label>Box # <%= f.text_field :box_number, autocomplete: "off", data: { scan_target: "box" } %></label>
+    <label>Stop <%= f.collection_select :stop_id, Stop.active.ordered, :id, :name, {}, data: { scan_target: "stop" } %></label>
+  </div>
+  <div class="row">
+    <label>Carrier <%= f.collection_select :courier_id, Courier.active.ordered, :id, :name %></label>
+    <label>Date received <%= f.date_field :received_on %></label>
+  </div>
+  <div class="actions">
+    <%= f.submit "Save" %>
+    <%= link_to "Clear", new_package_path(courier_id: @package.courier_id, received_on: @package.received_on) %>
+  </div>
+<% end %>
+
+<% if @recent.any? %>
+  <h2>Your scans today</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Time</th><th>Name</th><th>Box #</th><th>Stop</th><th>Tracking #</th><th>Carrier</th></tr></thead>
+      <tbody>
+        <% @recent.each do |p| %>
+          <tr>
+            <td><%= l p.created_at, format: :time_only %></td>
+            <td><%= link_to p.recipient_name, p %></td>
+            <td><%= p.box_number %></td>
+            <td><%= p.stop.name %></td>
+            <td><%= p.tracking_number %></td>
+            <td><%= p.courier.name %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

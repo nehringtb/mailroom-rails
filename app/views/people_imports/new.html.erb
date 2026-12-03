@@ -1,0 +1,13 @@
+<% content_for :title, "Import people" %>
+<h1>Import people</h1>
+<div class="card">
+  <p>Upload the people extract: a text file with one person per line, in the form</p>
+  <pre>first,last,email,id_number,box_number</pre>
+  <p class="muted">People already on file with the same first name, last name and box # get their email and ID # updated.
+    New students (email ending in <code>@<%= Person.student_email_domain %></code>) are put on the first stop marked
+    “student”; everyone else is put on the “<%= Stop::UNASSIGNED_NAME %>” stop.</p>
+  <%= form_with url: people_import_path, multipart: true do |f| %>
+    <label>File <%= f.file_field :file, accept: ".txt,.csv,text/plain,text/csv", required: true %></label>
+    <%= f.submit "Import" %>
+  <% end %>
+</div>

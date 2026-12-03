@@ -1,0 +1,9 @@
+<% content_for :title, "Log in" %>
+<div class="card narrow">
+  <h1>Please log in</h1>
+  <%= form_with url: session_path do |f| %>
+    <label>Username <%= f.text_field :username, autofocus: true, autocomplete: "username", required: true %></label>
+    <label>Password <%= f.password_field :password, autocomplete: "current-password", required: true %></label>
+    <%= f.submit "Log in" %>
+  <% end %>
+</div>

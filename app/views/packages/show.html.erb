@@ -1,0 +1,26 @@
+<% content_for :title, "Package #{@package.tracking_last4}" %>
+<div class="heading">
+  <h1>Package for <%= @package.recipient_name %></h1>
+  <span class="badge"><%= @package.status_label %></span>
+</div>
+<dl class="card details">
+  <dt>Tracking #</dt><dd><%= @package.tracking_number %></dd>
+  <dt>Name</dt><dd><%= @package.first_name %> <%= @package.last_name %></dd>
+  <dt>Email</dt><dd><%= @package.email.presence || "—" %></dd>
+  <dt>Box #</dt><dd><%= @package.box_number.presence || "—" %></dd>
+  <dt>Stop</dt><dd><%= @package.stop.name %><%= " (route: #{@package.stop.route.name})" if @package.stop.route %></dd>
+  <dt>Carrier</dt><dd><%= @package.courier.name %></dd>
+  <dt>Received</dt><dd><%= l @package.received_on, format: :long %></dd>
+  <dt>Scanned by</dt><dd><%= @package.processor&.username || "—" %></dd>
+  <dt>At stop</dt><dd><%= @package.at_stop? ? "Yes" : "No" %></dd>
+  <dt>Picked up</dt><dd><%= @package.picked_up? ? "Yes, #{l(@package.picked_up_on, format: :long)}" : "No" %></dd>
+  <dt>Returned to sender</dt><dd><%= @package.returned? ? "Yes" : "No" %></dd>
+</dl>
+<div class="actions">
+  <%= link_to "Edit", edit_package_path(@package), class: "button" %>
+  <% unless @package.returned? || @package.picked_up? %>
+    <%= button_to "Return to sender", mark_returned_package_path(@package), method: :patch, class: "secondary",
+          form: { data: { turbo_confirm: "Mark this package as returned to sender?" } } %>
+  <% end %>
+  <%= link_to "Back to mail desk", packages_path %>
+</div>

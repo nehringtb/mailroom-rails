@@ -1,0 +1,19 @@
+admin:
+  username: boss
+  first_name: Ada
+  last_name: Admin
+  password_digest: <%= BCrypt::Password.create("password123", cost: BCrypt::Engine::MIN_COST) %>
+  admin: true
+
+staff:
+  username: worker
+  first_name: Sam
+  last_name: Staff
+  password_digest: <%= BCrypt::Password.create("password123", cost: BCrypt::Engine::MIN_COST) %>
+
+former:
+  username: former
+  first_name: Old
+  last_name: Timer
+  password_digest: <%= BCrypt::Password.create("password123", cost: BCrypt::Engine::MIN_COST) %>
+  active: false

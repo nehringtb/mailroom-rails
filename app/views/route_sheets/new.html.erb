@@ -1,0 +1,17 @@
+<% content_for :title, "Print route" %>
+<h1>Print route</h1>
+<%= form_with url: route_sheet_path, method: :get, class: "card" do |f| %>
+  <p>Select the routes to print. Each sheet lists the packages waiting to go out, by stop, with a signature line.</p>
+  <fieldset class="checks">
+    <% @routes.each do |route| %>
+      <label class="check"><%= check_box_tag "route_ids[]", route.id, false, id: "route_#{route.id}" %> <%= route.name %>
+        <span class="muted">(<%= pluralize(route.stops.size, "stop") %>)</span></label>
+    <% end %>
+    <% if @unrouted_count > 0 %>
+      <label class="check"><%= check_box_tag :unrouted, "1", false %> Stops not on a route
+        <span class="muted">(<%= pluralize(@unrouted_count, "package") %> waiting)</span></label>
+    <% end %>
+  </fieldset>
+  <% if @routes.empty? %><p class="muted">No routes yet. An admin can create them under Admin → Routes.</p><% end %>
+  <%= f.submit "Preview sheets", name: nil %>
+<% end %>

@@ -1,0 +1,6 @@
+<%= render "shared/errors", record: courier %>
+<%= form_with model: courier, class: "card" do |f| %>
+  <label>Name <%= f.text_field :name, required: true %></label>
+  <label class="check"><%= f.check_box :active %> In use (shown on the scan screen)</label>
+  <div class="actions"><%= f.submit "Save" %> <%= link_to "Cancel", couriers_path %></div>
+<% end %>

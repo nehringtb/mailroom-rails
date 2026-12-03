@@ -1,0 +1,47 @@
+<% content_for :title, "Mail desk" %>
+<div class="heading">
+  <h1>Mail desk</h1>
+  <%= link_to "Scan package", new_package_path, class: "button" %>
+</div>
+
+<%= render "filters" %>
+
+<p class="muted">
+  <%= pluralize(@total, "package") %>
+  <% if @total > @packages.size %>(showing the first <%= @packages.size %>; narrow the search to see the rest)<% end %>
+</p>
+
+<% if @packages.any? %>
+  <%= form_with url: bulk_update_packages_path, method: :patch do |f| %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>At stop</th><th>Picked up</th><th>Last</th><th>First</th><th>Box #</th>
+            <th>Stop</th><th>Tracking #</th><th>Carrier</th><th>Received</th><th>Picked up on</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @packages.each do |p| %>
+            <tr class="<%= "returned" if p.returned? %>">
+              <td><%= hidden_field_tag "packages[#{p.id}][at_stop]", "0", id: nil %><%= check_box_tag "packages[#{p.id}][at_stop]", "1", p.at_stop?, id: "at_stop_#{p.id}", disabled: p.returned?, "aria-label": "At stop" %></td>
+              <td><%= hidden_field_tag "packages[#{p.id}][picked_up]", "0", id: nil %><%= check_box_tag "packages[#{p.id}][picked_up]", "1", p.picked_up?, id: "picked_up_#{p.id}", disabled: p.returned?, "aria-label": "Picked up" %></td>
+              <td><%= p.last_name %></td>
+              <td><%= p.first_name %></td>
+              <td><%= p.box_number %></td>
+              <td><%= p.stop.name %></td>
+              <td title="<%= p.tracking_number %>">…<%= p.tracking_last4 %></td>
+              <td><%= p.courier.name %></td>
+              <td><%= l p.received_on, format: :short_date %></td>
+              <td><%= p.picked_up_on && l(p.picked_up_on, format: :short_date) %></td>
+              <td><%= link_to "Details", p %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p><%= f.submit "Save changes" %></p>
+  <% end %>
+<% else %>
+  <p class="empty">No packages match.</p>
+<% end %>

@@ -1,0 +1,13 @@
+unassigned:
+  name: unassigned
+library:
+  name: Library
+  route: north
+  route_order: 2
+admissions:
+  name: Admissions
+  route: north
+  route_order: 1
+sub:
+  name: SUB Mailroom
+  student: true

@@ -1,0 +1,12 @@
+<% content_for :title, "Carriers" %>
+<div class="heading"><h1>Carriers</h1><%= link_to "New carrier", new_courier_path, class: "button" %></div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% @couriers.each do |c| %>
+        <tr class="<%= "inactive" unless c.active? %>"><td><%= c.name %></td><td><%= c.active? ? "In use" : "Hidden" %></td><td><%= link_to "Edit", edit_courier_path(c) %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

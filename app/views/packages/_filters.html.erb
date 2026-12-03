@@ -1,0 +1,21 @@
+<%= form_with url: packages_path, method: :get, class: "filters no-print", data: { turbo_action: "advance" } do |f| %>
+  <div class="row">
+    <label>Search <%= f.search_field :q, value: @filters[:q], placeholder: "Name, tracking #, box, email" %></label>
+    <label>Stop <%= f.select :stop_id, options_from_collection_for_select(Stop.active.ordered, :id, :name, @filters[:stop_id]), include_blank: "All stops" %></label>
+    <label>Status <%= f.select :status, options_for_select(Package::STATUSES.invert, @filters[:status].presence || "open") %></label>
+    <%= f.submit "Search", name: nil %>
+    <%= link_to "Clear", packages_path %>
+  </div>
+  <details <%= "open" if @filters.values_at(:tracking_number, :first_name, :last_name, :box_number, :courier_id, :received_from, :received_to).any?(&:present?) %>>
+    <summary>Advanced search</summary>
+    <div class="row">
+      <label>Tracking # <%= f.text_field :tracking_number, value: @filters[:tracking_number] %></label>
+      <label>First name <%= f.text_field :first_name, value: @filters[:first_name] %></label>
+      <label>Last name <%= f.text_field :last_name, value: @filters[:last_name] %></label>
+      <label>Box # <%= f.text_field :box_number, value: @filters[:box_number] %></label>
+      <label>Carrier <%= f.select :courier_id, options_from_collection_for_select(Courier.ordered, :id, :name, @filters[:courier_id]), include_blank: "Any" %></label>
+      <label>Received from <%= f.date_field :received_from, value: @filters[:received_from] %></label>
+      <label>to <%= f.date_field :received_to, value: @filters[:received_to] %></label>
+    </div>
+  </details>
+<% end %>

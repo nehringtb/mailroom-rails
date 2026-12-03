@@ -1,0 +1,30 @@
+waiting:
+  tracking_number: 1Z0000000000001111
+  received_on: <%= Date.current %>
+  first_name: Jane
+  last_name: Doe
+  box_number: "101"
+  stop: library
+  courier: ups
+  processor: staff
+  person: jane
+
+delivered:
+  tracking_number: 1Z0000000000002222
+  received_on: <%= Date.current - 1 %>
+  first_name: Bob
+  last_name: Adams
+  stop: admissions
+  courier: ups
+  at_stop: true
+
+collected:
+  tracking_number: 1Z0000000000003333
+  received_on: <%= Date.current - 10 %>
+  first_name: Carl
+  last_name: Zed
+  stop: library
+  courier: ups
+  at_stop: true
+  picked_up: true
+  picked_up_on: <%= Date.current - 9 %>

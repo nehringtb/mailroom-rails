@@ -1,0 +1,16 @@
+<%= render "shared/errors", record: user %>
+<%= form_with model: user, class: "card" do |f| %>
+  <label>Username <%= f.text_field :username, required: true, autocomplete: "off" %></label>
+  <div class="row">
+    <label>First name <%= f.text_field :first_name, required: true %></label>
+    <label>Last name <%= f.text_field :last_name, required: true %></label>
+  </div>
+  <div class="row">
+    <label>Password <%= f.password_field :password, autocomplete: "new-password", required: user.new_record? %></label>
+    <label>Confirm password <%= f.password_field :password_confirmation, autocomplete: "new-password", required: user.new_record? %></label>
+  </div>
+  <% if user.persisted? %><p class="muted">Leave the password blank to keep the current one.</p><% end %>
+  <label class="check"><%= f.check_box :admin %> Administrator (can manage accounts, routes, stops, carriers and imports)</label>
+  <label class="check"><%= f.check_box :active %> Active (inactive accounts can't log in)</label>
+  <div class="actions"><%= f.submit "Save" %> <%= link_to "Cancel", users_path %></div>
+<% end %>

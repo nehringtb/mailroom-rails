@@ -1,0 +1,22 @@
+<%= render "shared/errors", record: route %>
+<%= form_with model: route, class: "card" do |f| %>
+  <label>Route name <%= f.text_field :name, required: true %></label>
+  <p>Tick the stops on this route and number them in delivery order. Ticking a stop that is on another route moves it here.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>On route</th><th>Order</th><th>Stop</th><th>Currently on</th></tr></thead>
+      <tbody>
+        <% @stops.each do |s| %>
+          <% on_route = s.route_id.present? && s.route_id == route.id %>
+          <tr>
+            <td><%= hidden_field_tag "stops[#{s.id}][included]", "0", id: nil %><%= check_box_tag "stops[#{s.id}][included]", "1", on_route, id: "stop_#{s.id}", "aria-label": "Include #{s.name}" %></td>
+            <td><%= number_field_tag "stops[#{s.id}][route_order]", (on_route ? s.route_order : nil), min: 0, class: "short", id: nil, "aria-label": "Order for #{s.name}" %></td>
+            <td><%= s.name %></td>
+            <td class="muted"><%= on_route ? "this route" : (s.route&.name || "—") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="actions"><%= f.submit "Save route" %> <%= link_to "Cancel", routes_path %> <%= link_to "New stop", new_stop_path %></div>
+<% end %>
